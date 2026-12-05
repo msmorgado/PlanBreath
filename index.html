@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan B(reathe)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <div class="brand"><span class="logo" aria-hidden="true">B</span><span class="bname">Plan B<span>(reathe)</span></span><span class="streak" id="streak">🔥 6-day streak</span></div>
+    <p class="tag">Plan it. Teach it. Breathe.</p>
+    <h1 class="greet">Good morning, Ms. Reyes</h1>
+    <p class="saved" id="savedtxt">🌿 3.5 hrs of breathing room this week</p>
+    <button class="btn" id="breathe" style="margin-bottom:14px">🌿 Take a breathe day</button>
+    <div id="crow"></div>
+    <div class="seg" role="group" aria-label="Calendar view">
+      <button aria-pressed="true" data-v="day">Day</button><button aria-pressed="false" data-v="week">Week</button><button aria-pressed="false" data-v="month">Month</button>
+    </div>
+    <div class="hgrid">
+      <div id="view"></div>
+      <aside class="hside" aria-label="Today at a glance">
+        <div class="panel"><b id="hg">To grade</b> <span class="hint" id="hd"></span><div class="bar"><i id="hb"></i></div></div>
+        <div class="panel" id="hl"></div>
+        <div class="panel" id="hm"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ATTENDANCE -->
+  <section class="screen" id="att">
+    <button class="back" id="back">← Back to today</button>
+    <h2 id="atitle">8-A Math</h2>
+    <p class="hint" id="asub">Everyone starts as present. Tap a name to change it.</p>
+    <div class="grid" id="grid"></div>
+    <div class="sum" id="sum"></div>
+    <div class="flag" id="flag" hidden>🔔 <b>Cruz</b> has now missed 3 classes this month.</div>
+    <p class="hint">Tap order: Present → Absent → Late → Excused</p>
+    <div class="sticky"><button class="btn" id="notify">Review parent notes</button><button class="btn pri" id="save">Save attendance</button></div>
+  </section>
+
+  <!-- ASSIGNMENT TRACKER -->
+  <section class="screen" id="work">
+    <div class="top"><h2>Assignments</h2><button class="btn pri" data-addas="A">+ Add</button></div>
+    <p class="hint" style="margin:4px 0 12px">Log work you give in class. The app reminds you to collect it and check it.</p>
+    <div class="panel" id="rem"></div>
+    <div class="bar"><i id="wbar"></i></div>
+    <div class="seg" id="tabs" style="margin-top:14px" role="group" aria-label="Assignment status"></div>
+    <div id="wlistc"></div>
+  </section>
+
+  <!-- ATTENDANCE RECORDS -->
+  <section class="screen" id="arec"><div id="arbody"></div></section>
+
+  <!-- CLASS OVERVIEW -->
+  <section class="screen" id="cview">
+    <button class="back" id="cvback" data-cvb>← Home</button>
+    <div id="cvbody"></div>
+  </section>
+
+  <!-- LESSON PLAN -->
+  <section class="screen" id="plan">
+    <div class="seg" id="pvw" role="group" aria-label="Plan view"></div>
+    <div id="pbody"></div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="screen" id="setup">
+    <h2 style="margin-bottom:10px">Setup</h2>
+    <div class="seg" id="svw" role="group" aria-label="Setup view"></div>
+    <div id="sbody"></div>
+  </section>
+
+  <!-- PLACEHOLDER TABS -->
+  <section class="screen" id="soon"><h2 id="stitle"></h2><p class="hint">Not part of this mockup. Open Home, then tap “Take attendance” on a lesson card.</p></section>
+
+  <nav aria-label="Main">
+    <div class="sbrand" aria-hidden="true"><span class="logo">B</span><span><span class="bname">Plan B<span>(reathe)</span></span><span class="stag">Plan it. Teach it. Breathe.</span></span></div>
+    <button data-t="home" aria-current="page"><span>🏠</span>Home</button>
+    <button data-t="att"><span>✅</span>Attend</button>
+    <button data-t="work"><span>📥</span>Work</button>
+    <button data-t="plan"><span>🗓️</span>Plan</button>
+    <button data-t="setup"><span>⚙️</span>Setup</button>
+  </nav>
+  <div id="amodal"><div class="sheet"><h3>Add assignment</h3>
+    <label>Linked lesson (optional)<select id="alesson"></select></label>
+    <label id="acwrap">Class<select id="acls"></select></label>
+    <label>Title<input id="atitle2" placeholder="e.g. Quiz 4: Graphing"></label>
+    <label>Type<select id="atype"><option>Quiz</option><option>Homework</option><option>Seatwork</option><option>Project</option></select></label>
+    <label id="adwrap">Due<select id="adue"></select></label>
+    <div class="acts"><button class="btn pri" id="asave">Add to tracker</button><button class="btn" id="acancel">Cancel</button></div></div></div>
+  <div id="rmodal"><div class="sheet"><h3 id="rtitle"></h3><p class="hint">Everyone starts as submitted. Tap a name to cycle: missing, then late, then back to submitted.</p><div class="grid" id="rgrid"></div><div class="sum" id="rsum"></div><div class="acts"><button class="btn pri" id="rsave">Save</button><button class="btn" id="rcancel">Cancel</button></div></div></div>
+  <div id="gmodal"><div class="sheet"><h3 id="gtitle2"></h3><p class="hint" id="ginfo"></p><label>Due date<select id="gdue"></select></label><div class="acts"><button class="btn pri" id="gsave">Mark as given</button><button class="btn" id="gcancel">Cancel</button></div></div></div>
+  <div id="cmodal"><div class="sheet"><h3 id="cmtitle"></h3><p class="hint" id="cmtext"></p><div class="acts"><button class="btn pri" id="cmok" style="background:var(--bad);border-color:var(--bad);color:#fff">Confirm</button><button class="btn" id="cmcancel">Cancel</button></div></div></div>
+  <div id="breath" role="dialog" aria-modal="true" aria-labelledby="bh"><h2 id="bh">Take a breath</h2><div class="orb" id="orb" aria-hidden="true"><span id="olab">Breathe in</span></div><p class="hint" id="bsub" style="margin:0;max-width:260px">Everything is checked. You earned 30 minutes of breathing room.</p><button class="btn pri" id="bdone">I'm ready</button><button class="btn" id="bskip" style="border:0;box-shadow:none;color:var(--mute)">Skip</button></div>
+  <div id="toast" role="status"></div>
+  <div id="modal"><div class="sheet"><h3>Message to parents</h3><p class="hint" id="mwho"></p><textarea id="mtxt" rows="4"></textarea><div class="acts"><button class="btn pri" id="msend">Approve and send</button><button class="btn" id="mclose">Cancel</button></div></div></div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
